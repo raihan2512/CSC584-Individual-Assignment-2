@@ -1,0 +1,323 @@
+/*
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+*/
+/* 
+    Created on : 08-Nov-2026, 11:40:36
+    Author     : Huawei
+*/
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+    background: #e2e8f0;
+    background: linear-gradient(135deg, #e6ede6 0%, #cbd5c0 50%, #b3c2a7 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #2d3748;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(45, 55, 72, 0.08);
+    width: 100%;
+    max-width: 550px;
+    padding: 35px 30px;
+}
+
+h2 {
+    color: #3b5249;
+    text-align: center;
+    font-size: clamp(1.4rem, 4vw, 1.8rem);
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.form-group { margin-bottom: 16px; }
+
+label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #516b5e;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+input[type="text"], input[type="email"], textarea {
+    width: 100%;
+    padding: 12px 16px;
+    background-color: rgba(255, 255, 255, 0.85) !important;
+    border: 1.5px solid #c2d1c5 !important;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    color: #2b3a33 !important;
+    box-sizing: border-box;
+    transition: all 0.25s ease;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #516b5e !important;
+    box-shadow: 0 0 0 4px rgba(81, 107, 94, 0.15) !important;
+}
+
+button, .back-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background: linear-gradient(135deg, #516b5e 0%, #3b5249 100%);
+    color: #ffffff;
+    padding: 14px;
+    border: 2px solid #ffffff !important;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(59, 82, 73, 0.25);
+    transition: all 0.25s ease;
+    text-decoration: none;
+    margin-top: 20px;
+}
+
+button:hover, .back-btn:hover {
+    background: linear-gradient(135deg, #3b5249 0%, #2b3a33 100%);
+    transform: translateY(-2px);
+}
+
+.profile-card p {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid #d4ded6;
+    margin-bottom: 12px;
+    color: #2b3a33;
+}
+.profile-card strong { color: #516b5e; }
+
+.avatar-container {
+    text-align: center !important;
+    margin-bottom: 18px !important;
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+}
+
+.avatar-container img,
+.profile-avatar {
+    width: 110px !important;
+    height: 110px !important;
+    max-width: 110px !important;
+    max-height: 110px !important;
+    border-radius: 50% !important; 
+    object-fit: cover !important;  
+    
+    border: 3px solid #ffffff !important;
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.5) !important;
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+.view-btn {
+     display: block;
+    width: 100%;
+    text-align: center;
+    background: linear-gradient(135deg, #516b5e 0%, #3b5249 100%);
+    color: #ffffff;
+    padding: 14px;
+    border: 2px solid #ffffff !important;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(59, 82, 73, 0.25);
+    transition: all 0.25s ease;
+    text-decoration: none;
+    margin-top: 20px;
+}
+
+a.view-btn:hover {
+    background: linear-gradient(135deg, #3b5249 0%, #2b3a33 100%) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(59, 82, 73, 0.35);
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.success-message {
+    background-color: #e2ede5;
+    color: #3b5249;
+    border: 1px solid #a8c4af;
+    padding: 14px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* All Student Profiles Page */
+
+.container.profiles-container {
+    width: 95%;
+    max-width: 1200px;
+    box-sizing: border-box;
+}
+
+.page-description {
+    text-align: center;
+    color: #516b5e;
+    margin-bottom: 25px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.profile-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    font-size: 14px;
+    text-align: left;
+}
+
+.profile-table th {
+    background: linear-gradient(
+        135deg, #516b5e 0%, #3b5249 100%
+    );
+    color: white;
+    padding: 15px;
+}
+
+.profile-table td {
+    padding: 15px;
+    border-bottom: 1px solid #d4ded0;
+    color: #3b5249;
+    overflow-wrap: anywhere;
+}
+
+.profile-table tr:nth-child(even) {
+    background-color: #eef3eb;
+}
+
+.profile-table tbody tr:hover {
+    background-color: #dce8d8;
+    transition: 0.3s ease;
+}
+
+.empty-message {
+    padding: 20px;
+    background-color: #e2ede5;
+    color: #3b5249;
+    border-radius: 12px;
+    text-align: center;
+}
+
+
+/* Search Profile */
+
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+/* Search Input */
+.search-form .search-input {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    margin: 0;
+    padding: 14px;
+    border: 1px solid #bdcbbd;
+    border-radius: 12px;
+    background-color: #ffffff;
+    color: #3b5249;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.search-form .search-input:focus {
+    outline: none;
+    border-color: #516b5e;
+    box-shadow: 0 0 5px rgba(81, 107, 94, 0.3);
+}
+
+/* Search Button */
+.search-form .search-btn {
+    width: auto;
+    margin: 0;
+    padding: 14px 24px;
+    background: linear-gradient(135deg, #516b5e 0%, #3b5249 100%);
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(59, 82, 73, 0.25);
+    transition: all 0.25s ease;
+}
+
+.search-form .search-btn:hover {
+    background: linear-gradient(135deg, #3b5249 0%, #2b3a33 100%);
+    transform: translateY(-2px);
+}
+
+/* Reset Button */
+.search-form .reset-btn {
+    display: inline-block;
+    width: auto;
+    margin: 0;
+    padding: 14px 24px;
+    background-color: #e2ede5;
+    color: #3b5249;
+    border: 1px solid #bdcbbd;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.search-form .reset-btn:hover {
+    background-color: #c5d5c2;
+    transform: translateY(-2px);
+}
+
+/* Total Profiles Found */
+.result-count {
+    color: #516b5e;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .search-form {
+        flex-wrap: wrap;
+    }
+
+    .search-form .search-input {
+        flex-basis: 100%;
+    }
+}
